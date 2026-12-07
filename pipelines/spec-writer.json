@@ -1,0 +1,55 @@
+{
+  "name": "spec-writer",
+  "description": "Turns a raw product idea into a reviewed brief, an API design and a test plan.",
+  "stages": [
+    {
+      "name": "brief",
+      "goal": "Turn the raw idea into a one-page product brief.",
+      "experts": [
+        {"name": "product-manager", "tier": "fast", "prompt": "You think about users and value. List the problem, who has it and what the smallest useful version is. Bullet points only."},
+        {"name": "backend-engineer", "tier": "fast", "prompt": "You think about what is cheap and what is expensive to build. Name the hard parts and what can be cut. Bullet points only."},
+        {"name": "skeptic", "tier": "fast", "prompt": "You look for reasons this fails: unclear users, hidden costs, legal or abuse risks. Bullet points only."}
+      ],
+      "quorum": 2,
+      "synthesizer": {"tier": "strong", "prompt": "You merge expert notes into a clear one-page brief. Resolve disagreements explicitly; do not invent facts that are not in the input or notes."},
+      "validators": [
+        {"type": "required_sections", "sections": ["Problem", "Users", "Scope", "Out of scope", "Risks"]},
+        {"type": "word_count", "max": 450}
+      ],
+      "requires_approval": true,
+      "max_repairs": 2
+    },
+    {
+      "name": "api-design",
+      "goal": "Design the HTTP API and data model for the approved brief.",
+      "experts": [
+        {"name": "api-designer", "tier": "fast", "prompt": "You design REST endpoints: resources, methods, status codes, idempotency. Bullet points only."},
+        {"name": "database-engineer", "tier": "fast", "prompt": "You design the data model: tables, keys, indexes, consistency needs. Bullet points only."},
+        {"name": "security-reviewer", "tier": "fast", "prompt": "You review authentication, authorization, input validation and abuse cases. Bullet points only."}
+      ],
+      "quorum": 2,
+      "synthesizer": {"tier": "strong", "prompt": "You write a concise API design document from the brief and expert notes. Every endpoint lists method, path, request, response and error codes."},
+      "validators": [
+        {"type": "required_sections", "sections": ["Endpoints", "Data model", "Errors", "Security"]},
+        {"type": "forbidden_phrases", "phrases": ["TBD", "TODO", "lorem ipsum"]}
+      ],
+      "requires_approval": true,
+      "max_repairs": 2
+    },
+    {
+      "name": "test-plan",
+      "goal": "Write a test plan for the approved API design.",
+      "experts": [
+        {"name": "qa-engineer", "tier": "fast", "prompt": "You list the cases most likely to break: edge cases, concurrency, failure of dependencies. Bullet points only."}
+      ],
+      "quorum": 1,
+      "synthesizer": {"tier": "strong", "prompt": "You write a short, prioritised test plan."},
+      "validators": [
+        {"type": "required_sections", "sections": ["Unit tests", "Integration tests", "Load tests"]},
+        {"type": "word_count", "max": 400}
+      ],
+      "requires_approval": false,
+      "max_repairs": 2
+    }
+  ]
+}

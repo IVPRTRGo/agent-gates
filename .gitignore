@@ -1,0 +1,6 @@
+/bin/
+/data/
+*.tmp
+.env
+.DS_Store
+coverage.out
